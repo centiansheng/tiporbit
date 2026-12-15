@@ -1,0 +1,45 @@
+{
+  "receipt": {
+    "hash": "ea389a0f0ee065ffccafc7bd0945d6ec8e3de129b10c28f47c7920b58a132865",
+    "ledger": 6266735,
+    "total": "12.0000000",
+    "from": "GDONSTIYOMRF3Z4DONGXFK7WWM6SWNLETZL22NB5LD5XMTV6YOXKT4F4",
+    "recipients": [
+      {
+        "address": "GD53L6HXZ3G2HPQW2LKS5HNL5VOPOVUJRC5WRTMLPVKYGUDXI67FMVFY",
+        "percent": 70,
+        "label": "Creator A (video)",
+        "amount": "8.4000000"
+      },
+      {
+        "address": "GC7IYZQIND7FHY56VAG33LXEO6XI4O5H7JZLCVZXPXTGZNY76XVAEAQX",
+        "percent": 30,
+        "label": "Creator B (music)",
+        "amount": "3.6000000"
+      }
+    ],
+    "memo": "TipOrbit: great stream!",
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/ea389a0f0ee065ffccafc7bd0945d6ec8e3de129b10c28f47c7920b58a132865"
+  },
+  "verified": {
+    "hash": "ea389a0f0ee065ffccafc7bd0945d6ec8e3de129b10c28f47c7920b58a132865",
+    "successful": true,
+    "memo": "TipOrbit: great stream!",
+    "createdAt": "2026-12-15T17:55:28Z",
+    "payments": [
+      {
+        "from": "GDONSTIYOMRF3Z4DONGXFK7WWM6SWNLETZL22NB5LD5XMTV6YOXKT4F4",
+        "to": "GD53L6HXZ3G2HPQW2LKS5HNL5VOPOVUJRC5WRTMLPVKYGUDXI67FMVFY",
+        "amount": "8.4000000",
+        "asset": "native"
+      },
+      {
+        "from": "GDONSTIYOMRF3Z4DONGXFK7WWM6SWNLETZL22NB5LD5XMTV6YOXKT4F4",
+        "to": "GC7IYZQIND7FHY56VAG33LXEO6XI4O5H7JZLCVZXPXTGZNY76XVAEAQX",
+        "amount": "3.6000000",
+        "asset": "native"
+      }
+    ],
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/ea389a0f0ee065ffccafc7bd0945d6ec8e3de129b10c28f47c7920b58a132865"
+  }
+}

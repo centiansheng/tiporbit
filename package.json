@@ -1,0 +1,19 @@
+{
+  "name": "tiporbit",
+  "version": "1.0.0",
+  "description": "AI-agent micro-tipping on Stellar: one atomic transaction split across creators, with spending guardrails",
+  "main": "index.js",
+  "directories": {
+    "test": "test"
+  },
+  "scripts": {
+    "demo": "node src/cli.js demo",
+    "test": "node test/tiporbit.test.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.5.0"
+  }
+}
