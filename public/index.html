@@ -5,47 +5,74 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TipOrbit — AI-agent micro-tipping on Stellar</title>
 <style>
-  body{font-family:system-ui,sans-serif;background:#0b1020;color:#e8ecf8;margin:0;padding:2rem;line-height:1.55}
+  body{font-family:system-ui,-apple-system,sans-serif;background:#0b1020;color:#e8ecf8;margin:0;padding:2rem 1rem;line-height:1.55}
   main{max-width:760px;margin:auto}
-  h1{font-size:2.2rem;margin-bottom:.2rem} .tag{color:#9fb4ff}
+  h1{font-size:2.4rem;margin:0} .tag{color:#9fb4ff;font-size:1.1rem;margin:.3rem 0 1rem}
   .card{background:#151c36;border:1px solid #2a3766;border-radius:14px;padding:1.2rem;margin:1rem 0}
-  code{color:#ffd479;word-break:break-all} input{width:100%;padding:.6rem;border-radius:8px;border:1px solid #2a3766;background:#0b1020;color:#fff}
-  button{background:#4f7cff;color:#fff;border:0;padding:.6rem 1.1rem;border-radius:8px;cursor:pointer;margin-top:.6rem}
-  pre{white-space:pre-wrap;word-break:break-all}
+  code{color:#ffd479;word-break:break-all}
+  input{width:100%;box-sizing:border-box;padding:.6rem;border-radius:8px;border:1px solid #2a3766;background:#0b1020;color:#fff;font-family:monospace}
+  button{background:#4f7cff;color:#fff;border:0;padding:.6rem 1.1rem;border-radius:8px;cursor:pointer;margin-top:.6rem;font-size:1rem}
+  .badges{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+  .badge{border:1px solid #2a3766;border-radius:999px;padding:.25rem .8rem;font-size:.85rem;color:#c7d4ff}
+  .split{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:.6rem 0;font-size:.85rem;font-weight:600}
+  .split div{display:flex;align-items:center;justify-content:center;color:#0b1020;white-space:nowrap}
+  .a{background:#ffd479}.b{background:#7ee2a8}
+  table{width:100%;border-collapse:collapse;font-size:.9rem}
+  td,th{padding:.4rem;border-bottom:1px solid #2a3766;text-align:left;word-break:break-all}
+  .ok{color:#7ee2a8;font-weight:700}.muted{color:#8fa0c8}
+  a{color:#9fb4ff}
 </style>
 </head>
 <body>
 <main>
-  <h1>🛰️ TipOrbit</h1>
-  <p class="tag">AI-agent micro-tipping on Stellar — one transaction, split across creators, with hard spending guardrails.</p>
+  <h1>TipOrbit</h1>
+  <p class="tag">Your AI agent can finally say thanks — with money it cannot overspend.</p>
+  <div class="badges">
+    <span class="badge">1 transaction · every creator paid</span>
+    <span class="badge">Hard caps: per tip / per recipient / rolling budget</span>
+    <span class="badge">Sub-cent fees · seconds to settle</span>
+    <span class="badge">Memo receipt on Horizon</span>
+  </div>
+
   <div class="card">
     <h2>How it works</h2>
     <ol>
-      <li>An AI agent holds a Stellar wallet with a policy: max per tip, max per recipient, max recipients.</li>
-      <li>When it enjoys a stream, video or song, it splits one tip across everyone who made it — video creator, musician, editor — in a <b>single atomic transaction</b> (multiple payment operations).</li>
-      <li>Every tip is verifiable on Horizon with a memo receipt. Fees are a fraction of a cent, so 10-cent tips make sense.</li>
+      <li>An AI agent holds a Stellar wallet with a strict policy: max per tip, max per recipient, max recipients, and a rolling budget. A hijacked prompt cannot drain it.</li>
+      <li>When it enjoys a stream, video or song, it splits one tip across everyone who made it — video creator, musician, editor — in a <b>single atomic transaction</b> (multiple payment operations: everyone is paid, or nobody is).</li>
+      <li>Every tip is publicly verifiable on Horizon with a human-readable memo receipt.</li>
     </ol>
-    <p>Run the live testnet demo: <code>npm install &amp;&amp; npm run demo</code></p>
+    <p>Live proof below: a 12 XLM tip split 70/30 in one testnet transaction.</p>
+    <div class="split"><div class="a" style="width:70%">Creator A (video) · 8.4 XLM · 70%</div><div class="b" style="width:30%">B · 3.6 · 30%</div></div>
+    <p>Run it yourself: <code>npm install &amp;&amp; npm test &amp;&amp; npm run guardrail &amp;&amp; npm run demo</code></p>
   </div>
+
   <div class="card">
-    <h2>Verify a tip transaction (testnet)</h2>
-    <input id="hash" placeholder="Paste a Stellar testnet transaction hash">
+    <h2>Verify a tip transaction (Stellar testnet)</h2>
+    <input id="hash" value="ea389a0f0ee065ffccafc7bd0945d6ec8e3de129b10c28f47c7920b58a132865">
     <button onclick="verify()">Verify on Horizon</button>
-    <pre id="out"></pre>
+    <div id="out"><p class="muted">Prefilled with the live demo transaction — press Verify.</p></div>
   </div>
+  <p class="muted">Built for Stellar Hacks: Full Orbit (DoraHacks). Testnet demo — no real money. Classic Stellar payments today; Soroban policy contract on the roadmap.</p>
 </main>
 <script>
 async function verify(){
   const h=document.getElementById('hash').value.trim(), out=document.getElementById('out');
-  out.textContent='Loading…';
+  if(!/^[0-9a-fA-F]{64}$/.test(h)){ out.innerHTML='<p>That is not a 64-character transaction hash.</p>'; return; }
+  out.innerHTML='<p class="muted">Loading from Horizon…</p>';
   try{
     const tx=await (await fetch('https://horizon-testnet.stellar.org/transactions/'+h)).json();
     const ops=await (await fetch('https://horizon-testnet.stellar.org/transactions/'+h+'/operations')).json();
-    const pays=(ops._embedded?.records||[]).filter(o=>o.type==='payment')
-      .map(o=>`${o.amount} XLM → ${o.to}`).join('\n');
-    out.textContent=`successful: ${tx.successful}\nledger: ${tx.ledger}\nmemo: ${tx.memo||'-'}\npayments:\n${pays}\nhttps://stellar.expert/explorer/testnet/tx/${h}`;
-  }catch(e){ out.textContent='Not found on testnet: '+e.message; }
+    const pays=(ops._embedded?.records||[]).filter(o=>o.type==='payment');
+    const total=pays.reduce((s,o)=>s+Number(o.amount),0);
+    const rows=pays.map(o=>`<tr><td>${o.amount} XLM</td><td>${total?Math.round(Number(o.amount)/total*100):0}%</td><td><code>${o.to}</code></td></tr>`).join('');
+    out.innerHTML=`
+      <p><span class="ok">${tx.successful?'✓ Successful':'✗ Failed'}</span>
+      · ledger ${tx.ledger} · memo “${tx.memo||'-'}” · ${pays.length} payments · total ${total.toFixed(7)} XLM</p>
+      <table><tr><th>Amount</th><th>Share</th><th>Recipient</th></tr>${rows}</table>
+      <p><a href="https://stellar.expert/explorer/testnet/tx/${h}" target="_blank" rel="noopener">View on Stellar Expert explorer →</a></p>`;
+  }catch(e){ out.innerHTML='<p>Not found on testnet: '+e.message+'</p>'; }
 }
+verify();
 </script>
 </body>
 </html>
