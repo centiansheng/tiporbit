@@ -1,0 +1,18 @@
+name: unzip-tiporbit
+on: [push, workflow_dispatch]
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          unzip -o tiporbit-repo-ready.zip
+          cp -a tiporbit/. .
+          rm -rf tiporbit tiporbit-repo-ready.zip .github/workflows/unzip-tiporbit.yml
+          git config user.name centiansheng
+          git config user.email centiansheng@users.noreply.github.com
+          git add -A
+          git commit -m "TipOrbit v1.1: rolling budget, planTip, 18 tests" || exit 0
+          git push
